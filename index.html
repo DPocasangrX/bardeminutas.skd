@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bar de Minutas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #000000, #001f2f);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ANIMACIÓN ENTRADA */
+body {
+    animation: fadeIn 1.2s ease;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.97);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 30px 20px 10px;
+}
+
+header img {
+    width: 120px;
+    animation: floatLogo 3s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-8px);}
+}
+
+h1 {
+    color: gold;
+    margin: 5px 0;
+    font-size: 28px;
+}
+
+.tagline {
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* INFO */
+.info {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* BOTONES */
+.buttons {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.btn {
+    display: inline-block;
+    margin: 6px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: linear-gradient(45deg, gold, #d4af37);
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+}
+
+/* BOTON MENU */
+.menu-btn {
+    display: block;
+    width: 85%;
+    margin: 20px auto;
+    padding: 15px;
+    background: white;
+    color: black;
+    text-align: center;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* HIELO ANIMADO */
+.ice {
+    position: fixed;
+    bottom: 0;
+    width: 200%;
+    height: 120px;
+    background: url('hielo.png') repeat-x;
+    background-size: contain;
+    opacity: 0.5;
+    animation: moveIce 20s linear infinite;
+}
+
+@keyframes moveIce {
+    from {transform: translateX(0);}
+    to {transform: translateX(-50%);}
+}
+
+/* GOTAS */
+.drop {
+    position: fixed;
+    top: -20px;
+    width: 6px;
+    height: 12px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* WHATSAPP */
+.whatsapp {
+    position: fixed;
+    bottom: 140px;
+    right: 20px;
+    background: #25D366;
+    padding: 14px;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <img src="logo.png" alt="logo">
+    <h1>Bar de Minutas</h1>
+    <div class="tagline">La estación que te refresca</div>
+</header>
+
+<div class="info">
+    Avenida Bálsamo, Soyapango<br>
+    +503 6037-7078<br>
+    bardeminutas@gmail.com<br><br>
+
+    Local: 1:00 PM - 6:00 PM<br>
+    PedidosYa: 1:30 PM - 6:30 PM
+</div>
+
+<div class="buttons">
+    <a class="btn" href="https://wa.me/50360377078" target="_blank">WhatsApp</a>
+    <a class="btn" href="https://www.instagram.com/bardeminutas2026" target="_blank">Instagram</a>
+    <a class="btn" href="https://www.pedidosyasv.com.sv/restaurantes/san-salvador/bar-de-minutas-ceaeb267-7f8e-4abb-a677-7d3497fb3cb0-menu" target="_blank">PedidosYa</a>
+</div>
+
+<a class="menu-btn" href="menu.pdf" target="_blank">
+    Ver Menú Completo
+</a>
+
+<a class="whatsapp" href="https://wa.me/50360377078" target="_blank">
+    WA
+</a>
+
+<div class="ice"></div>
+
+<!-- GOTAS GENERADAS -->
+<script>
+for(let i=0; i<20; i++){
+    let drop = document.createElement("div");
+    drop.className = "drop";
+    drop.style.left = Math.random() * 100 + "vw";
+    drop.style.animationDuration = (3 + Math.random()*5) + "s";
+    drop.style.opacity = Math.random();
+    document.body.appendChild(drop);
+}
+</script>
+
+</body>
+</html>
